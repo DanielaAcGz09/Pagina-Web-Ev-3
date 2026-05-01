@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Daniela Acevedo Gonzalez - Música</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #07071a;
+      --panel: rgba(10, 10, 30, 0.84);
+      --accent: #ff4da6;
+      --accent2: #6c9bff;
+      --text: #f5f5ff;
+      --muted: #b3b8d1;
+    }
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: 'Inter', system-ui, sans-serif;
+      background: radial-gradient(circle at top left, rgba(255, 77, 166, 0.16), transparent 24%),
+                  radial-gradient(circle at bottom right, rgba(108, 155, 255, 0.20), transparent 22%),
+                  linear-gradient(180deg, #0a0b21 0%, #07071a 100%);
+      color: var(--text);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 32px;
+    }
+    .tarjeta {
+      width: min(960px, 100%);
+      border-radius: 32px;
+      overflow: hidden;
+      background: linear-gradient(180deg, rgba(10, 10, 30, 0.94), rgba(4, 4, 18, 0.98));
+      box-shadow: 0 40px 120px rgba(0, 0, 0, 0.32);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(18px);
+    }
+    .hero {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 24px;
+      padding: 40px;
+    }
+    .texto {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 20px;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 16px;
+      border-radius: 999px;
+      background: rgba(255, 77, 166, 0.16);
+      color: var(--accent);
+      font-size: 0.95rem;
+      font-weight: 600;
+      width: fit-content;
+    }
+    h1 {
+      margin: 0;
+      font-size: clamp(3rem, 5vw, 4.4rem);
+      line-height: 0.95;
+    }
+    h2 {
+      margin: 0;
+      font-size: 1.1rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    p {
+      margin: 0;
+      max-width: 640px;
+      line-height: 1.9;
+      color: var(--text);
+      opacity: 0.92;
+    }
+    .botones {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-top: 20px;
+    }
+    .boton {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 14px 24px;
+      border-radius: 999px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+    .boton-principal {
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      color: #fff;
+    }
+    .boton-secundario {
+      background: rgba(255, 255, 255, 0.07);
+      color: var(--text);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    .boton:hover {
+      transform: translateY(-2px);
+    }
+    .imagen {
+      position: relative;
+      min-height: 420px;
+      border-radius: 28px;
+      overflow: hidden;
+      background: radial-gradient(circle, rgba(108, 155, 255, 0.25), transparent 45%),
+                  radial-gradient(circle at top right, rgba(255, 77, 166, 0.22), transparent 35%),
+                  linear-gradient(180deg, #101025 0%, #060611 100%);
+      display: grid;
+      place-items: center;
+    }
+    .imagen::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: url('https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=800&q=80') center/cover no-repeat;
+      opacity: 0.28;
+      filter: blur(1px);
+    }
+    .imagen::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(7, 7, 26, 0.15), rgba(7, 7, 26, 0.9));
+    }
+    .onda {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      display: grid;
+      place-items: center;
+    }
+    .onda svg {
+      width: 100%;
+      height: auto;
+      max-width: 320px;
+      filter: drop-shadow(0 24px 60px rgba(0, 0, 0, 0.35));
+    }
+    .audio-player {
+      margin-top: 26px;
+      padding: 22px;
+      border-radius: 28px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.10);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .audio-info {
+      min-width: 220px;
+    }
+    .audio-info span {
+      display: block;
+      color: var(--muted);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-size: 0.8rem;
+      margin-bottom: 6px;
+    }
+    .audio-info h3 {
+      margin: 0;
+      font-size: 1.1rem;
+    }
+    .url-compartir {
+      margin-top: 24px;
+      background: rgba(255,255,255,0.06);
+      padding: 18px 22px;
+      border-radius: 22px;
+      border: 1px solid rgba(255,255,255,0.10);
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .url-compartir strong {
+      color: #fff;
+    }
+    .url-compartir code {
+      display: block;
+      width: 100%;
+      overflow-x: auto;
+      padding: 10px 14px;
+      border-radius: 16px;
+      background: rgba(0, 0, 0, 0.24);
+      color: #c8d2ff;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    @media (max-width: 820px) {
+      .hero {
+        grid-template-columns: 1fr;
+      }
+      .imagen {
+        min-height: 320px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <article class="tarjeta">
+    <section class="hero">
+      <div class="texto">
+        <span class="badge">Página de Música</span>
+        <h1>Daniela Acevedo Gonzalez</h1>
+        <h2>Sonidos que inspiran, ritmo que emociona</h2>
+        <p>Disfruta de una presentación musical con estilo moderno. Esta página está diseñada para compartir un ambiente visual y una experiencia sonora sencilla.</p>
+        <div class="botones">
+          <a class="boton boton-principal" href="#escuchar">Escuchar ahora</a>
+          <a class="boton boton-secundario" href="https://www.youtube.com" target="_blank" rel="noreferrer">Ver más música</a>
+        </div>
+        <div class="audio-player" id="escuchar">
+          <div class="audio-info">
+            <span>Reproduciendo</span>
+            <h3>Mix de Ritmos para Daniela</h3>
+          </div>
+          <audio controls preload="metadata">
+            <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+            Tu navegador no admite audio.
+          </audio>
+        </div>
+        <div class="url-compartir">
+          <div>
+            <strong>URL para compartir:</strong>
+            <code>file:///C:/Users/marti/pagina-daniela/index.html</code>
+          </div>
+          <span>Puedes copiar este enlace y abrirlo en cualquier navegador del mismo equipo.</span>
+        </div>
+      </div>
+      <div class="imagen">
+        <div class="onda">
+          <svg viewBox="0 0 800 800" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M0 550 Q200 420 360 520 T800 450 V800 H0 Z" fill="rgba(255,77,166,0.28)"/>
+            <path d="M0 610 Q220 520 380 600 T800 540 V800 H0 Z" fill="rgba(108,155,255,0.24)"/>
+            <circle cx="640" cy="220" r="68" fill="rgba(255,255,255,0.18)"/>
+            <circle cx="220" cy="180" r="42" fill="rgba(255,255,255,0.12)"/>
+          </svg>
+        </div>
+      </div>
+    </section>
+  </article>
+</body>
+</html>
